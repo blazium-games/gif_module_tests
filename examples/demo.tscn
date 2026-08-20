@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://gifmoduletestsdemo"]
+
+[ext_resource type="Script" path="res://examples/demo.gd" id="1_demo"]
+
+[node name="Demo" type="Node2D"]
+script = ExtResource("1_demo")
+
+[node name="GIFSprite2D" type="GIFSprite2D" parent="."]
+position = Vector2(160, 140)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 280.0
+offset_top = 60.0
+offset_right = 440.0
+offset_bottom = 220.0
+expand_mode = 1
+stretch_mode = 5
