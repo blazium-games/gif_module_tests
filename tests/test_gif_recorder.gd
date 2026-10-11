@@ -27,7 +27,7 @@ func test_gif_recorder_add_frame_stop_and_save() -> void:
 	rec.loop_count = 3
 	rec.dither = false
 	var finished := [false, null, ""]
-	rec.recording_finished.connect(func(animation: GIFAnimation, path: String):
+	rec.recording_finished.connect(func(animation: GIFTexture, path: String):
 		finished[0] = true
 		finished[1] = animation
 		finished[2] = path
@@ -37,7 +37,7 @@ func test_gif_recorder_add_frame_stop_and_save() -> void:
 	var anim := rec.stop()
 	assert_not_null(anim)
 	assert_eq(anim.get_frame_count(), 2)
-	assert_eq(anim.loop_count, 3)
+	assert_eq(anim.netscape_loop_count, 3)
 	assert_true(finished[0])
 	assert_eq(finished[2], "")
 	var path := "user://gif_module_recorder.gif"
@@ -71,7 +71,7 @@ func test_gif_recorder_start_viewport_and_stop() -> void:
 	assert_false(rec.is_recording())
 	# Headless viewports may not produce frames; stop must still complete cleanly.
 	if anim != null:
-		assert_true(anim is GIFAnimation)
+		assert_true(anim is GIFTexture)
 	else:
 		assert_true(true, "No captured frames from headless SubViewport.")
 
