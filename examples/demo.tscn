@@ -5,7 +5,7 @@
 [node name="Demo" type="Node2D"]
 script = ExtResource("1_demo")
 
-[node name="GIFSprite2D" type="GIFSprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(160, 140)
 
 [node name="TextureRect" type="TextureRect" parent="."]

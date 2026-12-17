@@ -34,18 +34,18 @@ static func make_still_gif(width: int = 4, height: int = 3, color: Color = Color
 	return make_rgba(width, height, color).save_gif_to_buffer()
 
 
-static func make_animation(width: int = 8, height: int = 6) -> GIFAnimation:
-	var anim := GIFAnimation.new()
+static func make_animation(width: int = 8, height: int = 6) -> GIFTexture:
+	var anim := GIFTexture.new()
 	anim.canvas_size = Vector2i(width, height)
-	anim.loop_count = 0
-	anim.add_source_frame(make_rgba(width, height, Color(1, 0, 0, 1)), 12, GIFAnimation.DISPOSAL_NONE, Vector2i.ZERO)
-	anim.add_source_frame(make_rgba(width, height, Color(0, 1, 0, 1)), 18, GIFAnimation.DISPOSAL_DO_NOT_DISPOSE, Vector2i.ZERO)
+	anim.netscape_loop_count = 0
+	anim.add_source_frame(make_rgba(width, height, Color(1, 0, 0, 1)), 12, GIFTexture.DISPOSAL_NONE, Vector2i.ZERO)
+	anim.add_source_frame(make_rgba(width, height, Color(0, 1, 0, 1)), 18, GIFTexture.DISPOSAL_DO_NOT_DISPOSE, Vector2i.ZERO)
 	return anim
 
 
-static func make_patch_animation() -> GIFAnimation:
-	var anim := GIFAnimation.new()
+static func make_patch_animation() -> GIFTexture:
+	var anim := GIFTexture.new()
 	anim.canvas_size = Vector2i(4, 4)
-	anim.add_source_frame(make_rgba(4, 4, Color(0, 0, 1, 1)), 10, GIFAnimation.DISPOSAL_DO_NOT_DISPOSE, Vector2i.ZERO)
-	anim.add_source_frame(make_rgba(2, 2, Color(1, 1, 0, 1)), 10, GIFAnimation.DISPOSAL_NONE, Vector2i(1, 1))
+	anim.add_source_frame(make_rgba(4, 4, Color(0, 0, 1, 1)), 10, GIFTexture.DISPOSAL_DO_NOT_DISPOSE, Vector2i.ZERO)
+	anim.add_source_frame(make_rgba(2, 2, Color(1, 1, 0, 1)), 10, GIFTexture.DISPOSAL_NONE, Vector2i(1, 1))
 	return anim
